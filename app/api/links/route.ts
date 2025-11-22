@@ -32,11 +32,11 @@ export async function POST(request: Request) {
         let shortCode = code;
 
         if (shortCode) {
-            // Validate custom code format [A-Za-z0-9]{6,8}
-            const codeRegex = /^[A-Za-z0-9]{6,8}$/;
+            // Validate custom code format [A-Za-z0-9_-]{3,20}
+            const codeRegex = /^[A-Za-z0-9_-]{3,20}$/;
             if (!codeRegex.test(shortCode)) {
                 return NextResponse.json(
-                    { error: 'Custom code must be 6-8 alphanumeric characters' },
+                    { error: 'Custom code must be 3-20 characters (letters, numbers, -, _)' },
                     { status: 400 }
                 );
             }
